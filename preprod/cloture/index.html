@@ -103,7 +103,14 @@
 
 /* Fenêtres au-dessus de tout (en-tête du thème compris) */
 .cgp-portal .vid-modal,.cgp-portal .qr-modal{z-index:2147482000}
+/* Texte agrandi sur le téléphone (zoom du texte Chrome / taille du texte iOS) : la fenêtre peut dépasser l'écran.
+   Elle défile alors au lieu de cacher le bouton du bas ; centrée comme avant quand elle tient. */
+.cgp-portal .qr-modal{align-items:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 0}
+.cgp-portal .qr-modal>.qr-card{margin:auto;flex:none}
 .cgp-portal .toast{z-index:2147482001}
+/* Le message (toast) invisible restait posé au-dessus des fenêtres et captait les appuis
+   (ex. bas du bouton « Lancer la visualisation » sur iPhone) : il ne doit jamais bloquer un clic. */
+.cgp-root .toast,.cgp-portal .toast{pointer-events:none}
 
 /* Variante A : image MKL élargie (décor prolongé) ; sinon carré MKL d'origine centré */
 .cgp-root .alt-vis{overflow:hidden;border-radius:inherit}
